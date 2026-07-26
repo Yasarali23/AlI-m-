@@ -123,7 +123,7 @@ for(let i=1; i<=galleryCount; i++){
   const item = document.createElement('div');
   item.className = 'gallery-item';
   // Replace this src with your own photo path, e.g. assets/images/memory-1.jpg
-  const src = `https://picsum.photos/seed/khushi${i}/600/${700 + (i%3)*100}`;
+  const src = const src = `assets/images/memory-${i}.jpg`;
   item.innerHTML = `<img src="${src}" alt="A memory, placeholder ${i}" loading="lazy">`;
   item.addEventListener('click', () => openLightbox(src));
   galleryGrid.appendChild(item);
