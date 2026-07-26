@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Meri Khushi ❤️ — I'm Sorry</title>
+<meta name="description" content="A private, cinematic love letter and apology for Khushi — from Yasar.">
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Parisienne&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- Three.js (starfield depth layer) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ CINEMATIC LOADER ============ -->
+<div id="loader">
+  <div class="loader-inner">
+    <svg class="loader-rose" viewBox="0 0 100 100" width="72" height="72">
+      <circle class="rose-ring" cx="50" cy="50" r="34" fill="none" stroke="url(#loaderGrad)" stroke-width="1.2"/>
+      <path class="rose-heart" d="M50 68 C 20 46, 24 18, 50 34 C 76 18, 80 46, 50 68 Z" fill="none" stroke="#e6c2c9" stroke-width="1.4"/>
+      <defs>
+        <linearGradient id="loaderGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#b76e79"/>
+          <stop offset="1" stop-color="#5c0f1a"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <p class="loader-word">for&nbsp;Khushi</p>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- ============ AMBIENT CANVAS LAYERS ============ -->
+<canvas id="stars-three"></canvas>
+<canvas id="fx-canvas"></canvas>
+
+<!-- ============ MUSIC PLAYER ============ -->
+<audio id="bgMusic" loop preload="none">
+  <source src="assets/music/romantic-piano.mp3" type="audio/mpeg">
+</audio>
+<div class="music-widget" id="musicWidget">
+  <button id="musicToggle" class="music-toggle" aria-label="Play romantic piano music">
+    <span class="music-bars"><i></i><i></i><i></i></span>
+  </button>
+  <input type="range" id="volumeRange" class="volume-range" min="0" max="1" step="0.01" value="0.5" aria-label="Volume">
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <div class="hero-veil"></div>
+  <div class="hero-content">
+    <p class="eyebrow reveal-up">a small apology, made large</p>
+    <h1 class="hero-title">
+      <span class="script-word reveal-scale">Meri Khushi</span> <span class="heart-mark">❤</span>
+    </h1>
+    <div class="hero-subtitle reveal-up">
+      <p>Meri Begum... Meri Baby... Meri Babu...</p>
+      <p>Meri Mota... Mera Baccha... Mera Beta...</p>
+      <p>Mere Dil Ki Dhadkan...</p>
+      <p>Aur Mere Aazan Ki Ammi... <span class="heart-mark small">❤</span></p>
+    </div>
+    <div class="typing-wrap reveal-up">
+      <span id="typingText" class="typing-text"></span><span class="cursor">|</span>
+    </div>
+    <div class="scroll-cue">
+      <span></span>
+      <p>scroll</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN MESSAGE ============ -->
+<section class="section message-section" id="message">
+  <div class="rose-mark" aria-hidden="true">
+    <svg viewBox="0 0 200 200" class="rose-svg"><use href="#roseSignature"></use></svg>
+  </div>
+  <div class="glass-card message-card reveal-up">
+    <p class="salutation">Khushi,</p>
+    <p>Agar meri kisi baat se tumhara dil dukha ho,<br>to main dil se maafi maangta hoon.</p>
+    <p>Mera kabhi bhi tumhe hurt karne ka irada nahi tha.</p>
+    <p class="you-are">Tum meri duniya ho.</p>
+    <ul class="titles-list">
+      <li>Tum meri <b>Begum</b> ho.</li>
+      <li>Tum meri <b>Baby</b> ho.</li>
+      <li>Tum meri <b>Babu</b> ho.</li>
+      <li>Tum meri <b>Mota</b> ho.</li>
+      <li>Tum mera <b>Baccha</b> ho.</li>
+      <li>Tum mera <b>Beta</b> ho.</li>
+    </ul>
+    <p class="sabse-pyaari">Aur sabse pyari baat...<br><span>Tum mere Aazan ki Ammi ho.</span></p>
+    <p>Jab tum naraz hoti ho,<br>to meri duniya adhuri lagti hai.</p>
+    <p>Main perfect nahi hoon,<br>lekin tumse mohabbat hamesha sach rahegi.</p>
+    <p>Main har din tumhare liye better insaan banunga.</p>
+    <p class="request">Bas ek baar mujhe maaf kar do.</p>
+    <p>Main hamesha tumhare saath rahunga.</p>
+    <p class="i-love-you">I Love You Forever <span class="heart-mark small">❤</span></p>
+  </div>
+</section>
+
+<!-- ============ LOVE LETTER ============ -->
+<section class="section letter-section" id="letter">
+  <p class="section-label reveal-up">a letter, written slowly</p>
+  <div class="glass-card letter-card reveal-scale">
+    <div class="letter-seal">❤</div>
+    <p class="letter-text">
+      My Khushi,<br><br>
+      There are nights I lie awake replaying the moment your voice went quiet — the exact
+      second the light left your eyes because of something I said or did. I keep coming
+      back to it, not to punish myself, but because I never want to forget how much you
+      matter.<br><br>
+      You have loved me on my worst days without asking for anything back. You have held
+      our home together with hands softer than they should have to be. And somewhere in
+      the noise of life, I let you feel small — even for a moment — and that is the one
+      thing I will never forgive myself for.<br><br>
+      So here is my heart, plainly, on a page: I am sorry. Not the quick kind of sorry,
+      the kind that fades by morning — the kind that stays, that changes how I show up
+      for you tomorrow, and the day after that.<br><br>
+      You are still, and will always be, my favourite person to come home to.<br><br>
+      Forever yours,
+    </p>
+    <p class="letter-sign">Yasar</p>
+  </div>
+</section>
+
+<!-- ============ 100 REASONS ============ -->
+<section class="section reasons-section" id="reasons">
+  <h2 class="section-title reveal-up">100 Reasons Why I Love You</h2>
+  <p class="section-sub reveal-up">a small, incomplete list — the count keeps growing</p>
+  <div class="reasons-grid" id="reasonsGrid"></div>
+</section>
+
+<!-- ============ MEMORY GALLERY ============ -->
+<section class="section gallery-section" id="gallery">
+  <h2 class="section-title reveal-up">Our Memories</h2>
+  <p class="section-sub reveal-up">replace these with our photos, whenever you're ready</p>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- ============ PROMISES ============ -->
+<section class="section promise-section" id="promises">
+  <div class="glass-card promise-card reveal-scale">
+    <h2 class="section-title small">I Promise...</h2>
+    <ul class="promise-list">
+      <li><span class="promise-icon">❤</span>I will respect you.</li>
+      <li><span class="promise-icon">❤</span>I will support you.</li>
+      <li><span class="promise-icon">❤</span>I will protect you.</li>
+      <li><span class="promise-icon">❤</span>I will never stop loving you.</li>
+      <li><span class="promise-icon">❤</span>I will always choose you.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FORGIVENESS ============ -->
+<section class="section forgive-section" id="forgive">
+  <div class="big-heart" id="bigHeart">
+    <svg viewBox="0 0 200 180" width="180" height="162">
+      <path d="M100 170 C 20 120, 0 60, 45 30 C 75 10, 100 35, 100 55 C 100 35, 125 10, 155 30 C 200 60, 180 120, 100 170 Z"
+            fill="url(#heartGrad)"/>
+      <defs>
+        <radialGradient id="heartGrad" cx="50%" cy="35%" r="75%">
+          <stop offset="0%" stop-color="#ffd9e0"/>
+          <stop offset="45%" stop-color="#e0899a"/>
+          <stop offset="100%" stop-color="#5c0f1a"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+  <h2 class="forgive-question reveal-up">Will You Forgive Me?</h2>
+  <div class="forgive-buttons reveal-up">
+    <button class="btn btn-primary" id="yesForgive">❤ Yes, I Forgive You</button>
+    <button class="btn btn-ghost" id="thinkBtn">🥺 Let Me Think</button>
+  </div>
+  <p class="think-note" id="thinkNote"></p>
+
+  <div class="final-message" id="finalMessage">
+    <h2>Thank You Meri Begum <span class="heart-mark">❤</span></h2>
+    <p>You are my forever.</p>
+    <p class="infinity">I Love You Infinity.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <p>Forever Yours,</p>
+  <p class="footer-name">❤ Yasar ❤</p>
+</footer>
+
+<!-- reusable SVG rose signature -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="roseSignature">
+      <path d="M100 170 C60 150 40 110 60 80 C40 70 40 40 70 30 C80 10 120 10 130 30 C160 40 160 70 140 80 C160 110 140 150 100 170Z" fill="none" stroke="#b76e79" stroke-width="1.5"/>
+      <circle cx="100" cy="75" r="18" fill="none" stroke="#e6c2c9" stroke-width="1.2"/>
+    </g>
+  </defs>
+</svg>
+
+<script src="script.js"></script>
+</body>
+</html>
