@@ -11,9 +11,9 @@
    ============================================================ */
 
 const galleryPhotos = [
-  "assets/images/memory-1.jpg",
-  "assets/images/memory-2.jpg",
-  "assets/images/memory-3.jpg",
-  "assets/images/memory-4.jpg",
-  "assets/images/memory-5.jpg"
+  "IMG_2455.jpeg",
+  "IMG_2727.jpeg",
+  "IMG_2730.png",
+  "IMG_8943_Original.jpeg",
+  "IMG_8945_Original.jpeg"
 ];
